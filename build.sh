@@ -75,7 +75,7 @@ if ! [ -x "$(command -v docker)" ]; then
   exit 1
 fi
 
-# Windows (x64, x86 and arm64)
+# Windows
 for flavour in win-x64 win-x64.net462 win-x86 win-x86.net462 win-arm64 win-arm64.net481; do
   if [ $PLATFORM = "all" ] || [ $PLATFORM = $flavour ]; then
     echo "Building $flavour..."
@@ -94,7 +94,7 @@ if [ $PLATFORM = "linux-arm" ] && [ -n "$GITHUB_ACTIONS" ]; then
   )
 fi
 
-# Linux (x64, ARMv7 and ARM64v8)
+# Linux
 for flavour in linux-x64 linux-arm linux-arm64 linux-musl-x64 linux-musl-arm64; do
   if [ $PLATFORM = "all" ] || [ $PLATFORM = $flavour ]; then
     echo "Building $flavour..."
